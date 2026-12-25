@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/output.css">
+    <title>Kanban Board | Task Manager</title>
+</head>
+
+<body>
+    <main class="min-h-screen flex flex-col relative">
+        <section class="nav bg-linear-to-r from-[#513AF7] to-[#9710FA] px-4 py-3  sticky top-0 z-40">
+            <div class="container mx-auto">
+                <div class="text flex justify-between items-center">
+                    <h1 class="text-white font-bold text-[20px]"><i class="fa-solid fa-table-columns text-2xl"></i>
+                        Kanban</h1>
+                    <button id="addBtn"
+                        class="cursor-pointer h-10 w-10 rounded-lg bg-[#AA44FB] text-white flex justify-center items-center text-[14px] hover:bg-[#B559FC] transition-all duration-200"><i
+                            class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </section>
+        <section id="model" class="  hidden  fixed inset-0 bg-black/50  items-center justify-center z-50">
+            <div
+                class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto transform transition-all">
+                <div class="p-5 flex justify-between items-center border-b border-slate-200">
+                    <h2 id="modelTitel" class="text-[18px] text-slate-800 font-semibold">Create New Task</h2>
+                    <button id="closeBtn"
+                        class="w-8 h-8 text-slate-300 rounded-lg flex justify-center items-center  hover:bg-slate-100 hover:text-slate-800 transition-all duration-200"><i
+                            class="fa-solid fa-xmark text-[18]"></i></button>
+                </div>
+                <form id="form" class="p-5" action="">
+                    <div class="title mb-4">
+                        <label for="taskTitle" class="text-sm font-semibold flex items-center gap-2 mb-2"><i
+                                class="fa-solid fa-heading text-slate-400"></i> Task Title <span class="text-red-700">
+                                *</span></label>
+                        <input id="taskTitle"
+                            class="w-full  p-2.5 rounded-xl border border-slate-200 focus:border-[#615FFF] focus:border-3 focus:outline-none placeholder:text-slate-400 "
+                             placeholder="What needs to be done?" type="text">
+                          <div id="alert2" class="text-red-500 text-xs mt-1 hidden">Task title is required</div>
+                        <div id="alert" class="text-red-500 text-xs mt-1 hidden">Title must be at least 3 characters</div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <div class="w-full md:w-[48%] ">
+                            <label for="selectPriority" class="text-sm font-semibold flex items-center gap-2 mb-2"><i
+                                    class="fa-solid fa-flag text-slate-400"></i>Priority </label>
+                            <select id="selectPriority"
+                                class="w-full  py-2.5 px-4 rounded-xl border border-slate-200 focus:border-[#615FFF] focus:border-3 focus:outline-none  ">
+                                <option>Low</option>
+                                <option selected>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+                        <div class="w-full md:w-[48%]">
+
+                            <label for="date" class="text-sm font-semibold flex items-center gap-2 mb-2"><i
+                                    class="fa-regular fa-calendar text-slate-400"></i> Due Date</label>
+                            <input id="date"
+                                class="w-full  p-2.5 rounded-xl border border-slate-200 focus:border-[#615FFF] focus:border-3 focus:outline-none "
+                                type="date">
+                                <div id="alert3" class="text-red-500 text-xs mt-1 hidden">Date must be in the future</div>
+                        </div>
+                    </div>
+                    <label for="description" class="text-sm font-semibold flex items-center gap-2 mb-2"><i
+                            class="fa-solid fa-align-left text-slate-400"></i> Description</label>
+                    <textarea id="description"
+                        class="resize-none w-full  p-2.5 rounded-xl border border-slate-200 focus:border-[#615FFF] focus:border-3 focus:outline-none placeholder:text-slate-400 "
+                        placeholder="Add more details about this task ..." rows="3" cols="10"></textarea>
+                    <p class="text-slate-400 text-xs flex justify-end mt-1 mb-5">0/500</p>
+                    <div class="flex gap-3">
+                        <button id="cancel" type="button"
+                            class="w-[48%] px-4 py-2.5 rounded-lg bg-slate-100 text-slate-700 text-[16px] font-medium  hover:bg-slate-200 transition-all duration-200  ">Cancel</button>
+                        <button id="add" type="submit"
+                            class="w-[48%] px-4 py-2.5 rounded-lg  text-white text-[16px] font-medium bg-[#4F39F6]  hover:bg-[#432DD7]  transition-all duration-200 "><i
+                                class="fa-solid fa-plus"></i> Add Task</button>
+                        <button id="update" type="button"
+                            class="w-[48%] px-4 py-2.5 rounded-lg hidden  text-white text-[16px] font-medium bg-[#4F39F6]  hover:bg-[#432DD7]  transition-all duration-200 "><i
+                                class="fa-solid fa-plus"></i> save change</button>
+                    </div>
+                </form>
+
+
+            </div>
+        </section>
+
+        <section class="allcard flex-1 px-4 py-8 bg-linear-to-br from-slate-100 via-slate-50 to-indigo-50/30">
+            <div class="container mx-auto">
+                <div class="card grid grid-cols-12 gap-6 ">
+                    <div
+                        class="item flex-1 flex flex-col gap-4 overflow-y-auto  min-h-125 col-span-12 md:col-span-4 p-5 border bg-[#FBFCFD] border-slate-200/50 shadow-sm rounded-2xl">
+                        <div class="todo flex gap-3 mb-5">
+                            <span
+                                class="icon  h-10 w-10 rounded-xl bg-[#F1F5F9] flex justify-center items-center text-[18px] text-[#62748E]">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </span>
+                            <div class="text">
+                                <p class="font-semibold text-[16px] text-slate-800"> To Do</p>
+                                <p id="taskCount" class="text-xs text-slate-400">0 task</p>
+                            </div>
+                        </div>
+                        <div id="clickAdd" class="flex flex-col  items-center justify-center py-12 text-slate-400">
+                            <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
+                            <p class="text-sm">No tasks yet</p>
+                            <p class="text-xs mt-1">Click + to add one</p>
+
+                        </div>
+                        <div id="task" class="task ">
+                            <!-- <div
+                                class="card  group bg-white rounded-xl p-4 shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all duration-200  mb-3">
+                                <div class="top flex justify-between items-center mb-3">
+                                    <div class="text flex gap-1.5 items-center">
+                                        <span class="h-2 w-2 block rounded-full bg-slate-300"></span>
+                                        <span id="taskNum"
+                                            class="text-[10px] font-medium text-slate-400 uppercase tracking-wider">#001</span>
+                                    </div>
+                                    <div class="icon flex items-center gap-1">
+                                        <button
+                                            class="w-7 h-7 text-[10px] rounded-lg text-slate-400  hover:bg-[#EEF2FF] hover:text-[#6563FF]"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button
+                                            class="w-7 h-7 text-[10px] rounded-lg text-slate-400  hover:bg-[#FEF2F2] hover:text-[#FB2C36]"><i
+                                                class="fa-solid fa-trash-can"></i></button>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-slate-800 mb-2 leading-snug">ahmed</h3>
+                                <div class="level  mb-4">
+                                    <span
+                                        class="uppercase text-[#E68929] flex items-center gap-2 bg-[#FFFBEB] w-fit text-[10px] py-1 px-2 rounded-2xl font-bold">
+                                        <span class="h-2 w-2 block rounded-full bg-[#FEA51D]"></span>
+                                        Medium
+                                    </span>
+                                </div>
+                                <div
+                                    class="time flex items-center gap-3 text-xs text-slate-400 pb-3 mb-3 border-b border-slate-100">
+                                    <div class="time flex items-center gap-1.5">
+                                        <i class="fa-regular fa-clock"></i>
+                                        <span>22m ago</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <button type="button"
+                                        class="w-fit flex items-center py-2 px-3 rounded-lg gap-1.5 bg-amber-100 text-amber-700 text-[11px] font-semibold hover:bg-[#FEE685] hover:scale-[1.05] transition-all duration-300 ">
+                                        <span><i class="fa-solid fa-play"></i></span>
+                                        <span>Start</span>
+                                    </button>
+                                    <button type="button"
+                                        class="w-fit flex items-center py-2 px-3 rounded-lg gap-1.5 bg-emerald-100 text-emerald-700 text-[11px] font-semibold hover:bg-[#A4F4CF] hover:scale-[1.05] transition-all duration-300 ">
+                                        <span><i class="fa-solid fa-check"></i></span>
+                                        <span>Complete</span>
+                                    </button>
+                                </div>
+
+
+                            </div> -->
+
+                        </div>
+                    </div>
+                    <div
+                        class="item flex-1 flex flex-col gap-4 overflow-y-auto  min-h-125 col-span-12 md:col-span-4 p-5 border bg-[#FBFCFD] border-slate-200/50 shadow-sm rounded-2xl">
+                        <div class="todo flex gap-3 mb-5">
+                            <span
+                                class="icon  h-10 w-10 rounded-xl bg-[#FFFBEB] flex justify-center items-center text-[18px] text-[#FE9A01]">
+                                <i class="fa-solid fa-spinner"></i>
+                            </span>
+                            <div class="text">
+                                <p class="font-semibold text-[16px] text-slate-800">
+                                    In Progress</p>
+                                <p id="taskProgressCon" class="text-xs text-slate-400">1 task</p>
+                            </div>
+                        </div>
+                        <div id="clickAddProgress" class="flex flex-col items-center justify-center py-12 text-slate-400">
+                            <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
+                            <p class="text-sm">No tasks yet</p>
+                            <p class="text-xs mt-1">Click + to add one</p>
+
+                        </div>
+                        <div id="taskprogress" class="task ">
+                           
+
+                        </div>
+                    </div>
+                    <div
+                        class="item flex-1 flex flex-col gap-4 overflow-y-auto  min-h-125 col-span-12 md:col-span-4 p-5 border bg-[#FBFCFD] border-slate-200/50 shadow-sm rounded-2xl">
+                        <div class="todo flex gap-3 mb-5">
+                            <span
+                                class="icon  h-10 w-10 rounded-xl bg-[#ECFDF5] flex justify-center items-center text-[18px] text-[#00BC7D]">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </span>
+                            <div class="text">
+                                <p class="font-semibold text-[16px] text-slate-800"> Completed</p>
+                                <p id="taskCompleteCon" class="text-xs text-slate-400">0 task</p>
+                            </div>
+                        </div>
+                        <div id="clickAddComplete" class="flex flex-col items-center justify-center py-12 text-slate-400">
+                            <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
+                            <p class="text-sm">No tasks yet</p>
+                            <p class="text-xs mt-1">Click + to add one</p>
+
+                        </div>
+                        <div id="taskComplete" class="task ">
+                           
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <footer
+            class="bg-linear-to-r from-slate-800 to-slate-900 text-center py-5 mt-auto border-t border-slate-700/50">
+            <p class="text-slate-400 text-sm flex items-center justify-center gap-2">
+
+                Made with
+                <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i>
+                by Route Academy
+
+            </p>
+        </footer>
+    </main>
+
+    <script src="./js/main.js"></script>
+
+
+</body>
+
+</html>
